@@ -1,58 +1,55 @@
 * { box-sizing: border-box; }
 
 body {
+  min-height: 100dvh;
   margin: 0;
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 16px;
-  background:
-    linear-gradient(rgba(15, 16, 20, 0.45), rgba(15, 16, 20, 0.65)),
-    url("./fond.jpg") center / cover no-repeat fixed;
-  color: #f3f4f6;
-  font-family: system-ui, -apple-system, sans-serif;
+  justify-content: space-between;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 .stage {
   position: relative;
   width: 100%;
-  max-width: 1000px;
+  max-width: min(1000px, calc((100dvh - 110px) * 1.4));
+  height: min(680px, calc(100dvh - 110px));
   display: flex;
+  align-items: center;
   justify-content: center;
   overflow: visible;
 }
 
+#book {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Couverture seule : centrage sans couper les bords */
 @media (min-width: 768px) {
-  .stage.is-open-stage {
-    max-width: 1000px;
-    overflow: visible;
-  }
-
-  .stage.is-open-stage #book {
-    transform: translateX(0) !important;
-  }
-
-  .stage.is-cover-stage {
-    max-width: 460px; /* ~1 page : ajustez à 450–520px selon votre écran */
-    overflow: hidden;
-  }
-
   .stage.is-cover-stage #book {
     transform: translateX(-25%) !important;
-  }
-
-  .stage.is-back-stage {
-    max-width: 460px;
-    overflow: hidden;
   }
 
   .stage.is-back-stage #book {
     transform: translateX(25%) !important;
   }
+
+  .stage.is-open-stage #book {
+    transform: translateX(0) !important;
+  }
 }
 
+#book .page img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .controls {
   width: min(780px, 95vw);
   min-height: 58px;
