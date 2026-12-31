@@ -1,22 +1,32 @@
-* { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body {
   min-height: 100dvh;
   margin: 0;
+  padding: 12px clamp(20px, 4vw, 64px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
-  box-sizing: border-box;
-  overflow-x: hidden;
+  gap: 14px;
+  color: #f3f4f6;
+  font-family: system-ui, -apple-system, sans-serif;
+  background:
+    linear-gradient(rgba(15, 16, 20, 0.35), rgba(15, 16, 20, 0.55)),
+    url("./fond.jpg") center / cover no-repeat fixed;
+  overflow-x: clip;
 }
 
 .stage {
   position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: min(1000px, calc((100dvh - 110px) * 1.4));
-  height: min(680px, calc(100dvh - 110px));
+  max-width: min(1000px, calc((100dvh - 120px) * 1.4));
+  height: min(680px, calc(100dvh - 120px));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -28,29 +38,47 @@ body {
   height: 100%;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
+  overflow: visible;
 }
 
-/* Couverture seule : centrage sans couper les bords */
-@media (min-width: 768px) {
-  .stage.is-cover-stage #book {
-    transform: translateX(-25%) !important;
-  }
-
-  .stage.is-back-stage #book {
-    transform: translateX(25%) !important;
-  }
-
-  .stage.is-open-stage #book {
-    transform: translateX(0) !important;
-  }
+#book .stf__wrapper,
+#book .stf__block,
+#book .stf__item,
+#book .page {
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible;
 }
 
 #book .page img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  display: block;
 }
+
+/* Centrage couverture / 4e de couverture sur desktop sans couper l'animation */
+@media (min-width: 768px) {
+  .stage.is-cover-stage #book,
+  #book.is-cover {
+    transform: translateX(-25%);
+  }
+
+  .stage.is-back-stage #book,
+  #book.is-back {
+    transform: translateX(25%);
+  }
+
+  .stage.is-open-stage #book,
+  #book.is-open {
+    transform: translateX(0);
+  }
+}
+
+/* Banderole de navigation */
 .controls {
+  position: relative;
+  z-index: 20;
   width: min(780px, 95vw);
   min-height: 58px;
   padding: 8px 34px;
@@ -63,10 +91,11 @@ body {
 
 .controls button,
 #pageInfo {
-  font-family: "Cormorant Garamond", Georgia, serif !important;
-  font-style: italic; /* optionnel : accentue l'effet plume / calligraphie */
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
   font-weight: 700;
   color: #3a261d;
+  white-space: nowrap;
 }
 
 .controls button {
@@ -75,6 +104,7 @@ body {
   background: transparent;
   font-size: clamp(13px, 1.5vw, 17px);
   cursor: pointer;
+  transition: transform 0.2s ease;
 }
 
 .controls button:hover {
@@ -82,71 +112,5 @@ body {
 }
 
 #pageInfo {
-  color: #3a261d;
-  font-weight: 700;
-  font-size: 15px;
-  white-space: nowrap;
-}
-
-#book {
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-@media (min-width: 768px) {
-  #book.is-cover {
-    transform: translateX(-25%) !important;
-  }
-
-  #book.is-back {
-    transform: translateX(25%) !important;
-  }
-}
-
-#book.is-open {
-  transform: translateX(0) !important;
-}
-/* Cache les demi-pages vides (couverture / 4e de couverture) */
-.st-page.--hard[data-density="hard"]:empty,
-.st-page:not([style*="background-image"]):not(:has(img)),
-.page.--blank {
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* Si StPageFlip affiche un fond blanc sur le bloc vide de gauche/droite */
-.st-page {
-  background: transparent !important;
-  box-shadow: none !important;
-}
-/* Empêche le cadre de déborder et masque le fond blanc interne de StPageFlip */
-.stage {
-  position: relative;
-  overflow: hidden;
-}
-
-#book .stf__wrapper,
-#book .stf__block,
-#book .page {
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-/* Couverture fermée : on coupe la moitié gauche vide sur desktop */
-@media (min-width: 768px) {
-  .stage.is-cover-stage {
-    max-width: 500px;
-  }
-
-  .stage.is-cover-stage #book {
-    transform: translateX(-25%) !important;
-  }
-
-  .stage.is-back-stage {
-    max-width: 500px;
-  }
-
-  .stage.is-back-stage #book {
-    transform: translateX(25%) !important;
-  }
+  font-size: clamp(13px, 1.4vw, 16px);
 }
