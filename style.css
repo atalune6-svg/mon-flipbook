@@ -24,22 +24,35 @@ body {
 }
 
 .controls {
+  width: min(560px, 92vw);
+  min-height: 56px;
+  padding: 8px 28px;
   display: flex;
-  gap: 12px;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: url("./button.png") center / 100% 100% no-repeat;
 }
 
-button {
-  padding: 8px 16px;
-  border: 1px solid #374151;
-  border-radius: 8px;
-  background: #262932;
-  color: #fff;
+.controls button {
+  padding: 4px 10px;
+  border: none;
+  background: transparent;
+  color: #3a261d;
+  font-size: 18px;
+  font-weight: 700;
   cursor: pointer;
 }
 
-button:hover {
-  background: #343846;
+.controls button:hover {
+  transform: scale(1.12);
+}
+
+#pageInfo {
+  color: #3a261d;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
 }
 
 #book {
