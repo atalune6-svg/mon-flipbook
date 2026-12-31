@@ -58,3 +58,16 @@ button:hover {
 #book.is-open {
   transform: translateX(0) !important;
 }
+/* Cache les demi-pages vides (couverture / 4e de couverture) */
+.st-page.--hard[data-density="hard"]:empty,
+.st-page:not([style*="background-image"]):not(:has(img)),
+.page.--blank {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Si StPageFlip affiche un fond blanc sur le bloc vide de gauche/droite */
+.st-page {
+  background: transparent !important;
+  box-shadow: none !important;
+}
