@@ -1,0 +1,58 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #181a1f;
+  color: #f3f4f6;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.stage {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+button {
+  padding: 8px 16px;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  background: #262932;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #343846;
+}
+
+#book {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+#book.is-cover {
+  transform: translateX(-25%);
+}
+
+#book.is-open {
+  transform: translateX(0);
+}
+
+#book.is-back {
+  transform: translateX(25%);
+}
