@@ -45,14 +45,16 @@ button:hover {
   will-change: transform;
 }
 
-#book.is-cover {
-  transform: translateX(-25%);
+@media (min-width: 768px) {
+  #book.is-cover {
+    transform: translateX(-25%) !important;
+  }
+
+  #book.is-back {
+    transform: translateX(25%) !important;
+  }
 }
 
 #book.is-open {
-  transform: translateX(0);
-}
-
-#book.is-back {
-  transform: translateX(25%);
+  transform: translateX(0) !important;
 }
