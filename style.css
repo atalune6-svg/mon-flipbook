@@ -99,6 +99,8 @@ body {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-style: italic;
   font-weight: 700;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em;
   color: #3a261d;
   white-space: nowrap;
 }
@@ -107,19 +109,15 @@ body {
   padding: 4px 8px;
   border: none;
   background: transparent;
-  font-size: clamp(13px, 1.5vw, 17px);
+  font-size: clamp(16px, 1.9vw, 22px);
   cursor: pointer;
   transition: transform 0.2s ease;
 }
 
 #nextBtn {
-  margin-right: 16px;
-}
-
-.controls button:hover {
-  transform: scale(1.05);
+  margin-right: 48px;
 }
 
 #pageInfo {
-  font-size: clamp(13px, 1.4vw, 16px);
+  font-size: clamp(16px, 1.8vw, 21px);
 }
