@@ -16,11 +16,41 @@ body {
 }
 
 .stage {
+  position: relative;
   width: 100%;
   max-width: 1000px;
   display: flex;
   justify-content: center;
-  padding: 12px;
+  overflow: visible;
+}
+
+@media (min-width: 768px) {
+  .stage.is-open-stage {
+    max-width: 1000px;
+    overflow: visible;
+  }
+
+  .stage.is-open-stage #book {
+    transform: translateX(0) !important;
+  }
+
+  .stage.is-cover-stage {
+    max-width: 460px; /* ~1 page : ajustez à 450–520px selon votre écran */
+    overflow: hidden;
+  }
+
+  .stage.is-cover-stage #book {
+    transform: translateX(-25%) !important;
+  }
+
+  .stage.is-back-stage {
+    max-width: 460px;
+    overflow: hidden;
+  }
+
+  .stage.is-back-stage #book {
+    transform: translateX(25%) !important;
+  }
 }
 
 .controls {
