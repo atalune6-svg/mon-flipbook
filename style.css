@@ -114,6 +114,10 @@ body {
   transition: transform 0.2s ease;
 }
 
+.controls button:hover {
+  transform: scale(1.05);
+}
+
 #nextBtn {
   margin-right: 48px;
 }
@@ -122,17 +126,17 @@ body {
   font-size: clamp(16px, 1.8vw, 21px);
 }
 
-.stage.is-cover-stage #book .stf__item:not(.--hard):first-child,
-.stage.is-cover-stage #book .page:empty,
-.stage.is-back-stage #book .stf__item:last-child:not(:has(img)),
-.stage.is-back-stage #book .page:empty {
-  visibility: hidden !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
+/* Masquage visuel du rectangle blanc peint dans le canvas sur la couverture et la 4e de couverture */
+@media (min-width: 768px) {
+  .stage.is-cover-stage {
+    clip-path: inset(-12% -12% -12% 39%);
+  }
 
+  .stage.is-back-stage {
+    clip-path: inset(-12% 39% -12% -12%);
+  }
 
-#book .stf__item,
-#book .page {
-  background: transparent !important;
+  .stage.is-open-stage {
+    clip-path: none;
+  }
 }
