@@ -45,11 +45,14 @@ body {
 #book .stf__wrapper,
 #book .stf__block,
 #book .stf__item,
-#book .stf__outerShadow,
-#book .stf__innerShadow,
 #book .page {
   background-color: transparent !important;
   background-image: none !important;
+}
+
+#book .stf__outerShadow,
+#book .stf__innerShadow {
+  background-color: transparent !important;
 }
 
 #book .page img {
@@ -107,6 +110,10 @@ body {
   font-size: clamp(13px, 1.5vw, 17px);
   cursor: pointer;
   transition: transform 0.2s ease;
+}
+
+#nextBtn {
+  margin-right: 16px;
 }
 
 .controls button:hover {
