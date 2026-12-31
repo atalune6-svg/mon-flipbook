@@ -54,28 +54,34 @@ body {
 }
 
 .controls {
-  width: min(560px, 92vw);
-  min-height: 56px;
-  padding: 8px 28px;
+  width: min(780px, 95vw);
+  min-height: 58px;
+  padding: 8px 34px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
   background: url("./button.png") center / 100% 100% no-repeat;
 }
 
+.controls button,
+#pageInfo {
+  font-family: "Cinzel Decorative", Georgia, serif;
+  color: #3a261d;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .controls button {
-  padding: 4px 10px;
+  padding: 4px 8px;
   border: none;
   background: transparent;
-  color: #3a261d;
-  font-size: 18px;
-  font-weight: 700;
+  font-size: clamp(13px, 1.5vw, 17px);
   cursor: pointer;
 }
 
 .controls button:hover {
-  transform: scale(1.12);
+  transform: scale(1.05);
 }
 
 #pageInfo {
