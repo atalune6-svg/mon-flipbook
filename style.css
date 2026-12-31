@@ -126,15 +126,19 @@ body {
 
 /* Masquage visuel du rectangle blanc peint dans le canvas sur la couverture et la 4e de couverture */
 @media (min-width: 768px) {
+  /* Transition instantanée du clip au changement d'état pour ne pas cisailler la double page */
   .stage.is-cover-stage {
-    clip-path: inset(-12% -12% -12% 39%);
+    clip-path: inset(-20% 22% -20% 39%);
+    transition: clip-path 0s;
   }
 
   .stage.is-back-stage {
-    clip-path: inset(-12% 39% -12% -12%);
+    clip-path: inset(-20% 39% -20% 22%);
+    transition: clip-path 0s;
   }
 
   .stage.is-open-stage {
-    clip-path: none;
+    clip-path: inset(-20% -20% -20% -20%);
+    transition: clip-path 0s;
   }
 }
