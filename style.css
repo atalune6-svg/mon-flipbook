@@ -66,10 +66,10 @@ body {
 
 .controls button,
 #pageInfo {
-  font-family: "Cinzel Decorative", Georgia, serif;
-  color: #3a261d;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic; /* optionnel : accentue l'effet plume / calligraphie */
   font-weight: 700;
-  white-space: nowrap;
+  color: #3a261d;
 }
 
 .controls button {
