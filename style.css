@@ -41,19 +41,21 @@ body {
   overflow: visible;
 }
 
+#book,
 #book .stf__wrapper,
 #book .stf__block,
 #book .stf__item,
+#book .stf__outerShadow,
+#book .stf__innerShadow,
 #book .page {
-  background: transparent !important;
-  box-shadow: none !important;
-  overflow: visible;
+  background-color: transparent !important;
+  background-image: none !important;
 }
 
 #book .page img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   display: block;
 }
 
