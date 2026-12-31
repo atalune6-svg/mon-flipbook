@@ -37,6 +37,21 @@
       background: #262932;
       color: #fff;
       cursor: pointer;
+
+      #book {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Livre fermé sur la couverture (page 0) : on décale vers la gauche d'une demi-page */
+#book.is-cover {
+  transform: translateX(-25%);
+}
+
+/* Livre ouvert : retour au centre de la double page */
+#book.is-open {
+  transform: translateX(0);
+}
     }
     button:hover { background: #343846; }
   </style>
