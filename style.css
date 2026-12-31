@@ -8,7 +8,9 @@ body {
   align-items: center;
   justify-content: center;
   gap: 16px;
-  background: #181a1f;
+  background:
+    linear-gradient(rgba(15, 16, 20, 0.45), rgba(15, 16, 20, 0.65)),
+    url("./fond.jpg") center / cover no-repeat fixed;
   color: #f3f4f6;
   font-family: system-ui, -apple-system, sans-serif;
 }
