@@ -86,3 +86,34 @@ body {
   background: transparent !important;
   box-shadow: none !important;
 }
+/* Empêche le cadre de déborder et masque le fond blanc interne de StPageFlip */
+.stage {
+  position: relative;
+  overflow: hidden;
+}
+
+#book .stf__wrapper,
+#book .stf__block,
+#book .page {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Couverture fermée : on coupe la moitié gauche vide sur desktop */
+@media (min-width: 768px) {
+  .stage.is-cover-stage {
+    max-width: 500px;
+  }
+
+  .stage.is-cover-stage #book {
+    transform: translateX(-25%) !important;
+  }
+
+  .stage.is-back-stage {
+    max-width: 500px;
+  }
+
+  .stage.is-back-stage #book {
+    transform: translateX(25%) !important;
+  }
+}
