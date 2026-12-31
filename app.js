@@ -63,6 +63,7 @@ const pageFlip = new St.PageFlip(bookEl, {
 });
 
 pageFlip.loadFromImages(pages);
+bookEl.classList.add("is-cover")
 
 const updateIndicator = () => {
   const current = pageFlip.getCurrentPageIndex() + 1;
