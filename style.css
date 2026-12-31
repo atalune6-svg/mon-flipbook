@@ -64,17 +64,19 @@ body {
 
 /* Centrage couverture / 4e de couverture sur desktop sans couper l'animation */
 @media (min-width: 768px) {
-  /* On laisse un peu plus de marge à droite pour ne pas couper la couverture décalée */
-  .stage.is-cover-stage {
-    clip-path: inset(-12% -16% -12% 39%);
+  .stage.is-cover-stage #book,
+  #book.is-cover {
+    transform: translateX(-25%);
   }
 
-  .stage.is-back-stage {
-    clip-path: inset(-12% 39% -12% -16%);
+  .stage.is-back-stage #book,
+  #book.is-back {
+    transform: translateX(25%);
   }
 
-  .stage.is-open-stage {
-    clip-path: none;
+  .stage.is-open-stage #book,
+  #book.is-open {
+    transform: translateX(0);
   }
 }
 
@@ -124,21 +126,41 @@ body {
   font-size: clamp(16px, 1.8vw, 21px);
 }
 
-/* Masquage visuel du rectangle blanc peint dans le canvas sur la couverture et la 4e de couverture */
+/* Masquage du rectangle blanc du canvas sans couper l'animation */
 @media (min-width: 768px) {
-  /* Transition instantanée du clip au changement d'état pour ne pas cisailler la double page */
-  .stage.is-cover-stage {
-    clip-path: inset(-20% 22% -20% 39%);
-    transition: clip-path 0s;
-  }
-
-  .stage.is-back-stage {
-    clip-path: inset(-20% 39% -20% 22%);
-    transition: clip-path 0s;
-  }
-
+  .stage.is-cover-stage,
+  .stage.is-back-stage,
   .stage.is-open-stage {
-    clip-path: inset(-20% -20% -20% -20%);
-    transition: clip-path 0s;
+    clip-path: none;
+  }
+
+  /* Cache la demi-page blanche à gauche de la couverture (1 / 42) */
+  .stage.is-cover-stage::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 50%;
+    pointer-events: none;
+    z-index: 5;
+    background:
+      linear-gradient(rgba(15, 16, 20, 0.35), rgba(15, 16, 20, 0.55)),
+      url("./fond.jpg") center / cover no-repeat fixed;
+  }
+
+  /* Cache la demi-page blanche à droite de la 4e de couverture (42 / 42) */
+  .stage.is-back-stage::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 50%;
+    pointer-events: none;
+    z-index: 5;
+    background:
+      linear-gradient(rgba(15, 16, 20, 0.35), rgba(15, 16, 20, 0.55)),
+      url("./fond.jpg") center / cover no-repeat fixed;
   }
 }
