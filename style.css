@@ -64,19 +64,12 @@ body {
 
 /* Centrage couverture / 4e de couverture sur desktop sans couper l'animation */
 @media (min-width: 768px) {
-  .stage.is-cover-stage #book,
-  #book.is-cover {
-    transform: translateX(-25%);
+  .stage.is-cover-stage #book canvas.stf__canvas {
+    clip-path: inset(0 0 0 50%);
   }
 
-  .stage.is-back-stage #book,
-  #book.is-back {
-    transform: translateX(25%);
-  }
-
-  .stage.is-open-stage #book,
-  #book.is-open {
-    transform: translateX(0);
+  .stage.is-back-stage #book canvas.stf__canvas {
+    clip-path: inset(0 50% 0 0);
   }
 }
 
@@ -124,4 +117,10 @@ body {
 
 #pageInfo {
   font-size: clamp(16px, 1.8vw, 21px);
+}
+
+#book canvas.stf__canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
 }
