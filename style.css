@@ -64,19 +64,17 @@ body {
 
 /* Centrage couverture / 4e de couverture sur desktop sans couper l'animation */
 @media (min-width: 768px) {
-  .stage.is-cover-stage #book,
-  #book.is-cover {
-    transform: translateX(-25%);
+  /* On laisse un peu plus de marge à droite pour ne pas couper la couverture décalée */
+  .stage.is-cover-stage {
+    clip-path: inset(-12% -16% -12% 39%);
   }
 
-  .stage.is-back-stage #book,
-  #book.is-back {
-    transform: translateX(25%);
+  .stage.is-back-stage {
+    clip-path: inset(-12% 39% -12% -16%);
   }
 
-  .stage.is-open-stage #book,
-  #book.is-open {
-    transform: translateX(0);
+  .stage.is-open-stage {
+    clip-path: none;
   }
 }
 
