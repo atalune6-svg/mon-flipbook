@@ -78,7 +78,7 @@ const updateBookOffset = () => {
   const total = pageFlip.getPageCount();
 
   if (bookEl) bookEl.classList.remove("is-cover", "is-open", "is-back");
-  if (stageEl) stageEl.classList.remove("is-cover-stage", "is-back-stage");
+  if (stageEl) stageEl.classList.remove("is-cover-stage", "is-open-stage", "is-back-stage");
 
   if (index === 0) {
     if (bookEl) bookEl.classList.add("is-cover");
@@ -88,6 +88,7 @@ const updateBookOffset = () => {
     if (stageEl) stageEl.classList.add("is-back-stage");
   } else {
     if (bookEl) bookEl.classList.add("is-open");
+    if (stageEl) stageEl.classList.add("is-open-stage");
   }
 };
 
