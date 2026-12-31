@@ -121,3 +121,18 @@ body {
 #pageInfo {
   font-size: clamp(16px, 1.8vw, 21px);
 }
+
+.stage.is-cover-stage #book .stf__item:not(.--hard):first-child,
+.stage.is-cover-stage #book .page:empty,
+.stage.is-back-stage #book .stf__item:last-child:not(:has(img)),
+.stage.is-back-stage #book .page:empty {
+  visibility: hidden !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+
+#book .stf__item,
+#book .page {
+  background: transparent !important;
+}
